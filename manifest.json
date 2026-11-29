@@ -1,0 +1,18 @@
+{
+  "id": "/calisma-defteri/",
+  "name": "Çalışma Defteri",
+  "short_name": "Defter",
+  "description": "Görev, Pomodoro, konu takibi, sınav ve yapay zekâ destekli çalışma araçlarıyla ders başarını artıran çalışma defteri.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "lang": "tr",
+  "background_color": "#0b2630",
+  "theme_color": "#0b2630",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
