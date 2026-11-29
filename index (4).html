@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Çalışma Defteri</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#eef2ee;--card:#fff;--ink:#16231e;--mute:#5d6e66;--line:#d8e1db;--pine:#1d5a48;--pine-ink:#fff;--amber:#e3a826;--coral:#c4513a;--soft:#e2ece6;
+color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#101a16;--card:#18251f;--ink:#e8f0eb;--mute:#93a69b;--line:#2a3b33;--pine:#52b394;--pine-ink:#0c1a14;--amber:#f0c04a;--coral:#ec826c;--soft:#1f3029;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#101a16;--card:#18251f;--ink:#e8f0eb;--mute:#93a69b;--line:#2a3b33;--pine:#52b394;--pine-ink:#0c1a14;--amber:#f0c04a;--coral:#ec826c;--soft:#1f3029;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:inherit}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Figtree,system-ui,-apple-system,"Segoe UI",sans-serif}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:10}
+main{max-width:560px;margin:0 auto;padding:18px 16px 110px}
+h1,h2{font-family:Fraunces,Georgia,serif;margin:0;letter-spacing:-.01em}
+h1{font-size:28px;line-height:1.15}h2{font-size:21px;margin:22px 0 10px}
+p{margin:0 0 8px}.mute{color:var(--mute);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.head{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.ring{flex:none}
+.verse{border-left:4px solid var(--amber);border-radius:6px 14px 14px 6px}
+.verse b{font-family:Fraunces,Georgia,serif;font-weight:600}
+.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+input,select,button{font:inherit;color:inherit}
+input,select{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;min-width:0}
+input[type=text],input[type=url],input[type=time]{flex:1}
+button{background:var(--soft);border:1px solid var(--line);border-radius:10px;padding:10px 14px;min-height:44px;cursor:pointer}
+button.main{background:var(--pine);color:var(--pine-ink);border-color:var(--pine);font-weight:600}
+button.del{color:var(--coral);background:none;border:none;padding:6px 10px;min-height:36px}
+:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.task{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line)}
+.task:last-child{border:none}
+.task input{width:24px;height:24px;min-height:0;accent-color:var(--pine)}
+.task .t{flex:1}.task .time{font-weight:600;font-variant-numeric:tabular-nums;color:var(--pine)}
+.task.done .t span{text-decoration:line-through;color:var(--mute)}
+.late{color:var(--coral)!important}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:8px}
+.grid button{padding:0;min-height:46px;font-weight:600}
+.grid button.on{background:var(--pine);color:var(--pine-ink);border-color:var(--pine)}
+.big{font:700 34px Fraunces,Georgia,serif}
+a{color:var(--pine);font-weight:600}
+.link{display:block;text-decoration:none;color:inherit}.link strong{color:var(--pine)}
+nav{position:fixed;left:0;right:0;bottom:0;background:var(--card);border-top:1px solid var(--line);display:flex;padding:6px 6px calc(6px + env(safe-area-inset-bottom,0px));z-index:20}
+nav a{flex:1;text-align:center;padding:10px 1px;font-size:12px;color:var(--mute);text-decoration:none;border-radius:10px;font-weight:500}
+nav a.on{background:var(--soft);color:var(--pine);font-weight:600}
+#toast{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);max-width:536px;margin:auto;background:var(--coral);color:#fff;border-radius:12px;padding:12px 14px;z-index:30;display:none;font-weight:600}
+.opt{display:block;width:100%;text-align:left;margin-top:8px}.opt.ok{border-color:var(--pine);background:var(--soft);font-weight:600}.opt.no{border-color:var(--coral);color:var(--coral)}.qa{margin-top:10px}
+.chat{display:flex;flex-direction:column;gap:10px;margin:12px 0}.msg{max-width:88%;padding:10px 12px;border-radius:14px;white-space:pre-wrap;line-height:1.45}.msg.me{align-self:flex-end;background:var(--pine);color:var(--pine-ink)}.msg.ai{align-self:flex-start;background:var(--card);border:1px solid var(--line)}.compose{position:sticky;bottom:calc(66px + env(safe-area-inset-bottom,0px));background:var(--bg);padding:8px 0}
+.auth input{width:100%;margin-bottom:10px}.auth .row button{flex:1}.auth h1{margin-bottom:6px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div id="toast" role="alert"></div>
+<main id="app"></main>
+<nav id="tabs" aria-label="Bölümler"></nav>
+<script>
+var KEY="calisma-defteri-v1",mem=null;
+function load(){try{var r=localStorage.getItem(KEY);if(r)return JSON.parse(r)}catch(e){}return mem}
+function save(){S._t=Date.now();mem=S;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(USER&&READY)push()}
+function push(){clearTimeout(pushT);pushT=setTimeout(function(){if(!window.CD_AUTH||!USER)return;CD_AUTH.push(USER.uid,JSON.stringify(S),{email:USER.email||"",name:S.name||"",tasks:S.tasks.length,cuz:S.cuz.length}).catch(function(e){toast("Buluta kaydedilemedi ("+((e&&e.code)||"hata")+"). Sonraki kayıtta tekrar denenecek.")})},800)}
+function defaults(){return {name:"",tasks:[],done:{},cuz:[],water:{},health:{},nag:{},notif:false,every:10,links:[]}}
+var ADMIN_EMAIL="ye939329@gmail.com",ANN="",BLOCKED=false,AI={},CONTENT=[],BASE=null,USER=undefined,READY=false,pushT=null,S=Object.assign(defaults(),load()||{});
+function today(){return new Date().toLocaleDateString("sv-SE")}
+function el(t,p){var e=document.createElement(t);p=p||{};for(var k in p){if(k==="text")e.textContent=p[k];else if(k.slice(0,2)==="on")e.addEventListener(k.slice(2),p[k]);else e.setAttribute(k,p[k])}
+for(var i=2;i<arguments.length;i++){var c=arguments[i];if(c!=null)e.append(c)}return e}
+var VIEWS=[["bugun","Bugün"],["koc","Koç"],["kaynak","Kaynak"],["soru","Soru"],["manevi","Manevi"],["saglik","Sağlık"],["hesap","Hesap"]];
+var AYET=[["Muhakkak ki zorlukla beraber bir kolaylık vardır.","İnşirâh 94/5"],["De ki: Rabbim, ilmimi artır.","Tâhâ 20/114"],["Allah kimseye gücünün yeteceğinden fazlasını yüklemez.","Bakara 2/286"],["Gevşemeyin, üzülmeyin; mümin iseniz üstün olan sizsiniz.","Âl-i İmrân 3/139"],["İnsan için ancak çalıştığının karşılığı vardır.","Necm 53/39"]];
+var HADIS=[["Ameller niyetlere göredir.","Buhârî, Müslim"],["Allah’ın en çok sevdiği amel, az da olsa devamlı olandır.","Buhârî, Müslim"],["Sizin en hayırlınız, Kur’an’ı öğrenen ve öğretendir.","Buhârî"],["Kim ilim öğrenmek için bir yola girerse, Allah ona cennete giden yolu kolaylaştırır.","Müslim"],["İki nimet vardır ki insanların çoğu kıymetini bilmez: sağlık ve boş vakit.","Buhârî"],["Kolaylaştırın, zorlaştırmayın; müjdeleyin, nefret ettirmeyin.","Buhârî, Müslim"]];
+var LINKS=[["EBA","https://www.eba.gov.tr","MEB’in ücretsiz eğitim platformu: ders içerikleri ve canlı dersler"],["OGM Materyal","https://ogmmateryal.eba.gov.tr","MEB’in ücretsiz konu anlatımı ve soru materyalleri"],["MEB","https://www.meb.gov.tr","Duyurular, öğretim programları ve ders kitapları"],["ÖSYM","https://www.osym.gov.tr","Sınav takvimi ve çıkmış soru arşivi"],["Diyanet","https://www.diyanet.gov.tr","Kur’an-ı Kerim ve dini bilgiler"]];
+var TIPS=["Güne bir bardak suyla başla.","Ders aralarında 5 dakika ayağa kalk, esne.","Akşam yemeğinde yarım tabak sebze hedefle.","Uyumadan 30 dakika önce ekrana bakmayı bırak.","Gün içinde 10 dakika dışarıda yürü."];
+function dayIdx(n){var d=new Date();return (d.getFullYear()*366+d.getMonth()*31+d.getDate())%n}
+var WKOFF=0;
+function ds(d){return d.toLocaleDateString("sv-SE")}
+function tasksOn(d){return S.tasks.filter(function(x){return x.repeat?x.date<=d:x.date===d}).sort(function(a,b){return a.time<b.time?-1:a.time>b.time?1:0})}
+function todays(){return tasksOn(today())}
+function isDoneOn(id,d){return (S.done[d]||[]).indexOf(id)>-1}
+function toggleOn(id,d){var a=S.done[d]||[];S.done[d]=a.indexOf(id)>-1?a.filter(function(x){return x!==id}):a.concat(id);save();show()}
+function weekView(){var n=new Date(),dow=(n.getDay()+6)%7,m=new Date(n.getFullYear(),n.getMonth(),n.getDate()-dow+WKOFF*7),days=[],t=today(),hm=("0"+n.getHours()).slice(-2)+":"+("0"+n.getMinutes()).slice(-2);
+for(var i=0;i<7;i++)days.push(new Date(m.getFullYear(),m.getMonth(),m.getDate()+i));
+var rng=days[0].toLocaleDateString("tr-TR",{day:"numeric",month:"long"})+" – "+days[6].toLocaleDateString("tr-TR",{day:"numeric",month:"long"});
+var box=el("div",{},el("div",{class:"row",style:"justify-content:space-between;margin-bottom:10px"},el("button",{"aria-label":"Önceki hafta",text:"‹",onclick:function(){WKOFF--;show()}}),el("strong",{text:rng}),el("button",{"aria-label":"Sonraki hafta",text:"›",onclick:function(){WKOFF++;show()}})));
+if(WKOFF)box.append(el("button",{text:"Bu haftaya dön",style:"margin-bottom:10px",onclick:function(){WKOFF=0;show()}}));
+days.forEach(function(d){var k=ds(d),L=tasksOn(k),dn=L.filter(function(x){return isDoneOn(x.id,k)}).length,card=el("div",{class:"card",style:k===t?"border:2px solid var(--pine)":""});
+card.append(el("div",{class:"row",style:"justify-content:space-between"},el("strong",{text:d.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"short"})}),el("span",{class:"mute",text:L.length?dn+"/"+L.length+" tamam":""})));
+if(!L.length)card.append(el("p",{class:"mute",text:"Görev yok"}));
+L.forEach(function(x){var done=isDoneOn(x.id,k),late=!done&&(k<t||(k===t&&x.time<hm)),cb=el("input",{type:"checkbox","aria-label":x.title,onchange:function(){toggleOn(x.id,k)}});cb.checked=done;
+card.append(el("div",{class:"task"+(done?" done":"")},cb,el("div",{class:"t"},el("span",{text:x.title}),x.repeat?el("div",{class:"mute",text:"Her gün"}):null),el("span",{class:"time"+(late?" late":""),text:x.time}),el("button",{class:"del","aria-label":"Sil",text:"Sil",onclick:function(){S.tasks=S.tasks.filter(function(y){return y.id!==x.id});save();show()}})))});
+box.append(card)});return box}
+function isDone(id){return (S.done[today()]||[]).indexOf(id)>-1}
+function toggle(id){var t=today(),a=S.done[t]||[];S.done[t]=a.indexOf(id)>-1?a.filter(function(x){return x!==id}):a.concat(id);save();show()}
+function toast(msg){var t=document.getElementById("toast");t.textContent=msg;t.style.display="block"}
+document.getElementById("toast").addEventListener("click",function(){this.style.display="none"});
+function fire(task){toast("Hatırlatma: "+task.time+" – "+task.title);try{navigator.vibrate&&navigator.vibrate([200,100,200])}catch(e){}
+try{if(S.notif&&window.Notification&&Notification.permission==="granted")new Notification("Çalışma Defteri",{body:task.time+" – "+task.title})}catch(e){}}
+function check(){if(!USER||needsVerify(USER))return;var now=new Date(),hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2),t=today();
+todays().forEach(function(x){if(isDone(x.id)||x.time>hm)return;var k=t+x.id,last=S.nag[k]||0;if(Date.now()-last>=S.every*60000){S.nag[k]=Date.now();save();fire(x)}})}
+setInterval(check,30000);
+function ring(p){var r=26,c=2*Math.PI*r,s=document.createElementNS("http://www.w3.org/2000/svg","svg");s.setAttribute("width","64");s.setAttribute("height","64");s.setAttribute("viewBox","0 0 64 64");s.setAttribute("class","ring");s.setAttribute("role","img");s.setAttribute("aria-label","Bugünün ilerlemesi yüzde "+Math.round(p*100));
+s.innerHTML='<circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--line)" stroke-width="7"/><circle cx="32" cy="32" r="'+r+'" fill="none" stroke="var(--pine)" stroke-width="7" stroke-linecap="round" stroke-dasharray="'+c+'" stroke-dashoffset="'+(c*(1-p))+'" transform="rotate(-90 32 32)"/>';return s}
+function vBugun(){var L=todays(),d=L.filter(function(x){return isDone(x.id)}).length,p=L.length?d/L.length:0,now=new Date(),hm=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
+var date=now.toLocaleDateString("tr-TR",{weekday:"long",day:"numeric",month:"long"});
+var a=AYET[dayIdx(AYET.length)],h=HADIS[dayIdx(HADIS.length)];
+var title=el("input",{type:"text",placeholder:"Yapılacak iş (ör. 20 paragraf çöz)","aria-label":"Görev adı"}),time=el("input",{type:"time",value:"18:00","aria-label":"Saat"}),rep=el("input",{type:"checkbox"}),dt=el("input",{type:"date",value:today(),"aria-label":"Gün"});
+var list=el("div",{class:"card"}),tg=el("div",{class:"row"},el("button",{class:S.view==="hafta"?"":"main",text:"Günlük",onclick:function(){S.view="gun";save();show()}}),el("button",{class:S.view==="hafta"?"main":"",text:"Haftalık",onclick:function(){S.view="hafta";save();show()}}));
+if(!L.length)list.append(el("p",{class:"mute",text:"Bugün için görev yok. Yukarıdan ilk görevini ekle."}));
+L.forEach(function(x){var dn=isDone(x.id),late=!dn&&x.time<hm;
+list.append(el("div",{class:"task"+(dn?" done":"")},el("input",{type:"checkbox","aria-label":x.title,onchange:function(){toggle(x.id)}}),el("div",{class:"t"},el("span",{text:x.title}),el("div",{class:"mute"+(late?" late":""),text:(x.repeat?"Her gün":"Bugün")+(late?" · gecikti":"")})),el("span",{class:"time"+(late?" late":""),text:x.time}),el("button",{class:"del","aria-label":"Sil",text:"Sil",onclick:function(){S.tasks=S.tasks.filter(function(y){return y.id!==x.id});save();show()}})));
+if(dn)list.lastChild.firstChild.checked=true});
+return el("div",{},el("div",{class:"head"},ring(p),el("div",{},el("h1",{text:(S.name?S.name+", ":"")+"bugün"}),el("div",{class:"mute",text:date+" · "+d+"/"+L.length+" görev tamam"}))),
+(ANN?el("div",{class:"card verse"},el("strong",{text:"Duyuru"}),el("p",{text:ANN})):null),
+el("div",{class:"card verse"},el("p",{},el("b",{text:"“"+a[0]+"” "}),el("span",{class:"mute",text:a[1]})),el("p",{class:"mute",text:"“"+h[0]+"” ("+h[1]+")"})),
+el("h2",{text:"Görev ekle"}),el("div",{class:"card"},el("div",{class:"row"},title,time),el("div",{class:"row",style:"margin-top:10px"},dt,el("label",{class:"row"},rep,"Her gün tekrarla"),el("button",{class:"main",text:"Ekle",style:"margin-left:auto",onclick:function(){if(!title.value.trim())return title.focus();S.tasks.push({id:Date.now().toString(36),title:title.value.trim(),time:time.value||"12:00",repeat:rep.checked,date:dt.value||today()});save();show()}}))),
+el("h2",{text:"Programım"}),tg,el("div",{style:"margin-top:10px"},S.view==="hafta"?weekView():list))}
+function vKaynak(){var u=el("input",{type:"text",placeholder:"Site adı"}),url=el("input",{type:"url",placeholder:"https://"}),box=el("div",{});
+LINKS.concat(S.links).forEach(function(x){box.append(el("a",{class:"card link",href:x[1],target:"_blank",rel:"noopener"},el("strong",{text:x[0]}),el("div",{class:"mute",text:x[2]||""}),el("div",{class:"mute",text:x[1]})))});
+return el("div",{},el("h1",{text:"Kaynaklar"}),el("p",{class:"mute",text:"Ücretsiz ve resmî kaynaklar. Site açılmazsa adresi kopyalayıp tarayıcıya yapıştır."}),box,el("h2",{text:"Kendi kaynağını ekle"}),el("div",{class:"card"},el("div",{class:"row"},u,url),el("button",{class:"main",text:"Kaynak ekle",style:"margin-top:10px",onclick:function(){if(!u.value.trim()||!/^https?:\/\//.test(url.value))return toast("Site adını ve https:// ile başlayan adresi yaz.");S.links.push([u.value.trim(),url.value.trim(),url.value.trim()]);save();show()}})))}
+var SAMPLE=null,DICT=null,TOOLS=false,dictOff=[],COACH=[];
+try{if(window.claude){claude.use("sample").then(function(x){SAMPLE=x;if(x&&x.limits)x.limits().then(function(l){TOOLS=!!(l&&l.tools)}).catch(function(){})}).catch(function(){});claude.use("dictation").then(function(d){DICT=d}).catch(function(){})}}catch(e){}
+var ERR={not_granted:"Claude izni verilmedi. Sayfayı yenileyip izin ver.",rate_limited:"Claude kullanım sınırına ulaşıldı. Biraz sonra tekrar dene.",sampling_disabled:"Bu hesapta Claude kullanılamıyor.",session_expired:"Claude oturumunu yenileyip tekrar dene.",invalid_json:"Cevap okunamadı, tekrar dene."};
+function errText(e){return (ERR[e&&e.code]||"Bağlantı sorunu, tekrar dene.")+" ("+((e&&e.code)||"hata")+")"}
+function genCard(sinav,yil,ders,konu){var out=el("div",{}),sayi=el("select",{"aria-label":"Soru sayısı"}),btn=el("button",{class:"main",text:"Soru getir"});
+[3,5,8].forEach(function(n){var o=el("option",{value:n,text:n+" soru"});if(n===5)o.selected=true;sayi.append(o)});
+function add(q){if(!q||!Array.isArray(q.secenekler)||q.secenekler.length<2)return;var c=el("div",{class:"card"}),ex=el("p",{class:"mute qa"});c.append(el("strong",{text:String(q.soru)}));
+q.secenekler.forEach(function(o,j){var b=el("button",{class:"opt",text:"ABCDE".charAt(j)+") "+o,onclick:function(){c.querySelectorAll(".opt").forEach(function(x,k){x.disabled=true;if(k===q.dogru)x.classList.add("ok")});if(j!==q.dogru)b.classList.add("no");ex.textContent=q.aciklama||""}});c.append(b)});c.append(ex);out.append(c)}
+btn.addEventListener("click",async function(){if(!SAMPLE&&AI.key){btn.disabled=true;btn.textContent="Hazırlanıyor…";out.replaceChildren(el("p",{class:"mute",text:"Sorular hazırlanıyor…"}));
+var gp="Sen Türkiye’deki sınavlara hazırlayan bir öğretmensin. "+sinav.value+" sınavı için "+ders.value+(konu.value?" dersinin “"+konu.value+"” konusundan":" dersinden")+", "+yil.value+" yılı sınav tarzında ve müfredatında "+sayi.value+" özgün çoktan seçmeli soru yaz. Gerçek çıkmış soruları birebir kopyalama. Her soru 4 şıklı ve tek doğru cevaplı olsun. Sadece şu JSON dizisini döndür: [{\"soru\":\"...\",\"secenekler\":[\"...\",\"...\",\"...\",\"...\"],\"dogru\":0,\"aciklama\":\"kısa çözüm\"}]. dogru, doğru şıkkın 0 ile 3 arasındaki sırasıdır.";
+try{var tx=(await gem([{role:"user",content:gp}],"",true)).replace(/^```(json)?/,"").replace(/```$/,"").trim(),arr=JSON.parse(tx);out.replaceChildren();if(!Array.isArray(arr)||!arr.length)throw {code:"BOS_CEVAP"};arr.forEach(add)}
+catch(e){out.replaceChildren(el("p",{class:"late",text:e instanceof SyntaxError?"Cevap okunamadı, tekrar dene.":aiErr(e)}))}
+btn.disabled=false;btn.textContent="Soru getir";return}
+if(!SAMPLE){out.replaceChildren(el("p",{class:"mute",text:aiOff()}));return}
+var ctl=new AbortController(),pend="",n=0;btn.disabled=true;btn.textContent="Hazırlanıyor…";out.replaceChildren(el("p",{class:"mute",text:"Sorular hazırlanıyor, ilk soru birkaç saniye içinde gelir…"}));
+function eat(l){l=l.trim().replace(/^```(json)?/,"").replace(/```$/,"").trim();if(l.charAt(0)!=="{")return;try{var q=JSON.parse(l);if(!n)out.replaceChildren();add(q);n++}catch(e){}}
+var p='Sen Türkiye’deki sınavlara hazırlayan bir öğretmensin. '+sinav.value+' sınavı için '+ders.value+(konu.value?' dersinin “'+konu.value+'” konusundan':' dersinden')+', '+yil.value+' yılı sınav tarzında ve müfredatında '+sayi.value+' özgün çoktan seçmeli soru yaz. Gerçek çıkmış soruları birebir kopyalama. Her soru 4 şıklı ve tek doğru cevaplı olsun. Her soruyu ayrı bir satıra tek satırlık bir JSON nesnesi olarak yaz, başka hiçbir metin yazma. Biçim: {"soru":"...","secenekler":["...","...","...","..."],"dogru":0,"aciklama":"kısa çözüm"} dogru, doğru şıkkın 0 ile 3 arasındaki sırasıdır.';
+try{await SAMPLE(p,{modelTier:"quick",cache:false,signal:ctl.signal,onText:function(u){var t=(pend+u.delta).split("\n");pend=t.pop();t.forEach(eat)}});eat(pend)}
+catch(e){if(!n)out.replaceChildren(el("p",{class:"late",text:errText(e)}))}
+btn.disabled=false;btn.textContent="Soru getir"});
+return el("div",{style:"margin-top:10px"},el("div",{class:"row"},sayi,btn),out)}
+function speak(t){try{speechSynthesis.cancel();var u=new SpeechSynthesisUtterance(t.replace(/[*#_`]/g,""));u.lang="tr-TR";speechSynthesis.speak(u)}catch(e){}}
+var RULES="Sen bu uygulamadaki dijital çalışma koçusun. Türkçe, sıcak ve net konuş. Öğrencinin her türlü sorusunu (ders, sınav, motivasyon, günlük hayat) cevapla. Koçluk yaparken önce hedefi, sınav tarihini ve günlük boş saatleri kısaca sor, sonra gerçekçi bir ders programı kur. Program kurunca görevleri add_task aracıyla Bugün listesine ekle (saat HH:MM). Cevaplar sesli okunabilsin diye kısa olsun, markdown ve madde işareti kullanma. Emin olmadığın bilgiyi uydurma.";
+function vKoc(){dictOff.forEach(function(f){try{f()}catch(e){}});dictOff=[];if(!COACH.length&&S.coach)COACH=S.coach.slice();
+var list=el("div",{class:"chat"}),box=el("input",{type:"text",placeholder:"Koçuna yaz veya konuş…","aria-label":"Mesaj"}),go=el("button",{class:"main",text:"Gönder"}),stop=el("button",{text:"Durdur",hidden:"hidden"}),busy=false,ctl=null,heard=false;
+function addMsg(r,t){var m=el("div",{class:"msg "+r,text:t});list.append(m);m.scrollIntoView({block:"nearest"});return m}
+if(!COACH.length)addMsg("ai","Merhaba! Ben koçunum. Hedefini, sınavını ve günde kaç saat çalışabildiğini yaz; programı kurup Bugün listesine ekleyeyim. Her konuda soru da sorabilirsin.");
+COACH.forEach(function(m){addMsg(m.role==="user"?"me":"ai",m.content)});
+async function send(t){t=t.trim();if(!t||busy)return;if(!SAMPLE&&AI.key){COACH.push({role:"user",content:t});addMsg("me",t);box.value="";var b2=addMsg("ai","Düşünüyorum…");busy=true;go.disabled=true;
+var c2=" Bugünün tarihi "+today()+". Öğrencinin adı: "+(S.name||"bilinmiyor")+". Bugünkü görevler: "+JSON.stringify(todays().map(function(x){return x.time+" "+x.title}))+". Okunan cüz: "+S.cuz.length+"/30.";
+try{var tx=await gem(COACH.slice(-12),RULES.replace("add_task aracıyla","şu biçimde")+" Görev eklemek için cevabının en sonuna her görev için ayrı satıra tam olarak şunu yaz: GOREV|HH:MM|görev adı|e (her gün tekrar için e, tek sefer için h)."+c2),added=[];
+tx=tx.split("\n").filter(function(l){var m=l.trim().match(/^GOREV\|(\d\d:\d\d)\|(.+)\|(e|h)$/i);if(!m)return true;S.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:m[2].trim().slice(0,120),time:m[1],repeat:m[3].toLowerCase()==="e",date:today()});added.push(m[1]+" "+m[2].trim());return false}).join("\n").trim();
+if(added.length)tx+=(tx?"\n\n":"")+"Bugün listesine eklendi: "+added.join("; ");
+b2.textContent=tx;COACH.push({role:"assistant",content:tx});S.coach=COACH.slice(-20);save();if(S.voice)speak(tx)}catch(e){b2.textContent=aiErr(e)}
+busy=false;go.disabled=false;return}
+if(!SAMPLE){addMsg("ai",aiOff());return}
+COACH.push({role:"user",content:t});addMsg("me",t);box.value="";var bub=addMsg("ai","Düşünüyorum…");busy=true;go.disabled=true;stop.hidden=false;ctl=new AbortController();
+var ctx=" Bugünün tarihi "+today()+". Öğrencinin adı: "+(S.name||"bilinmiyor")+". Bugünkü görevler: "+JSON.stringify(todays().map(function(x){return x.time+" "+x.title+(isDone(x.id)?" (tamam)":"")}))+". Okunan cüz: "+S.cuz.length+"/30.";
+var turns=[{role:"user",content:RULES+ctx}].concat(COACH.slice(-12));
+var o={modelTier:"quick",cache:false,signal:ctl.signal,onText:function(u){bub.textContent=u.text}};
+if(TOOLS)o.tools=[{name:"add_task",description:"Öğrencinin Bugün listesine görev ekler. Döner: eklendi mesajı.",inputSchema:{type:"object",properties:{title:{type:"string"},time:{type:"string",description:"HH:MM biçiminde saat"},repeat:{type:"boolean",description:"Her gün tekrarlansın mı"}},required:["title","time"]},execute:function(i){var tm=String(i.time||"");if(!/^\d\d:\d\d$/.test(tm))throw new Error("time HH:MM olmalı");S.tasks.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,5),title:String(i.title).slice(0,120),time:tm,repeat:!!i.repeat,date:today()});save();return "eklendi: "+tm+" "+i.title}},{name:"list_tasks",description:"Bugünkü görevleri saatleriyle döner.",execute:function(){return todays().map(function(x){return x.time+" "+x.title})}}];
+try{var r=await SAMPLE(turns,o);bub.textContent=r.text;COACH.push({role:"assistant",content:r.text});S.coach=COACH.slice(-20);save();if(S.voice)speak(r.text)}
+catch(e){if(!e||e.code!=="cancelled")bub.textContent=(e&&e.text?e.text+"\n\n":"")+errText(e);else if(!(e.text))bub.remove()}
+busy=false;go.disabled=false;stop.hidden=true}
+go.addEventListener("click",function(){send(box.value)});stop.addEventListener("click",function(){ctl&&ctl.abort()});
+box.addEventListener("keydown",function(e){if(e.key==="Enter")send(box.value)});
+var tools=el("div",{class:"row"});
+var vb=el("button",{text:"Sesli yanıt: "+(S.voice?"açık":"kapalı"),onclick:function(){S.voice=!S.voice;save();vb.textContent="Sesli yanıt: "+(S.voice?"açık":"kapalı");if(!S.voice)try{speechSynthesis.cancel()}catch(e){}}});tools.append(vb);
+if(DICT){var mic=el("button",{text:"Konuş",onclick:function(){DICT.start().catch(function(){})}});tools.append(mic);
+dictOff.push(DICT.onFinal(function(r){box.value=(box.value+" "+r.text).trim();heard=true}));
+dictOff.push(DICT.onState(function(r){mic.textContent=r.state==="listening"?"Dinleniyor…":"Konuş";if(r.state==="idle"&&heard){heard=false;send(box.value)}}))}
+var SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!DICT&&SR){var rec=null,mic2=el("button",{text:"Konuş",onclick:function(){if(rec){rec.stop();return}rec=new SR();rec.lang="tr-TR";rec.onresult=function(ev){box.value=(box.value+" "+ev.results[0][0].transcript).trim();heard=true};rec.onend=function(){rec=null;mic2.textContent="Konuş";if(heard){heard=false;send(box.value)}};rec.onerror=function(){};mic2.textContent="Dinleniyor…";rec.start()}});tools.append(mic2)}
+tools.append(el("button",{class:"del",text:"Sohbeti temizle",onclick:function(){COACH=[];S.coach=[];save();show()}}));
+return el("div",{},el("h1",{text:"Dijital koç"}),el("p",{class:"mute",text:"Her soruyu sorabilir, ders programı kurdurabilirsin. Koç programı Bugün listesine ekler. "+(DICT?"":"Konuşmak için klavyendeki mikrofon simgesini kullan.")}),list,el("div",{class:"compose"},el("div",{class:"row"},box,go,stop),el("div",{class:"row",style:"margin-top:8px"},tools.childNodes[0],...Array.from(tools.childNodes).slice(1))))}
+function vSoru(){var yil=el("select",{"aria-label":"Yıl"}),sinav=el("select",{"aria-label":"Sınav"}),ders=el("select",{"aria-label":"Ders"}),konu=el("input",{type:"text",placeholder:"Konu (isteğe bağlı, ör. problemler)"});
+for(var y=2026;y>=2010;y--)yil.append(el("option",{text:y}));
+["TYT","AYT","KPSS","LGS","ALES","DGS"].forEach(function(s){sinav.append(el("option",{text:s}))});
+["Matematik","Türkçe","Fen","Fizik","Kimya","Biyoloji","Tarih","Coğrafya","Edebiyat","Sosyal"].forEach(function(s){ders.append(el("option",{text:s}))});
+return el("div",{},el("h1",{text:"Sorular"}),el("p",{class:"mute",text:"Sınavı, yılı, dersi ve konuyu seç; o yılın tarzında yeni sorular gelir. Yapay zekâ üretimidir, hata olabilir."}),
+el("div",{class:"card"},el("div",{class:"row"},sinav,yil,ders),el("div",{class:"row",style:"margin-top:10px"},konu),genCard(sinav,yil,ders,konu)),
+null)}
+function vManevi(){var n=S.cuz.length,g=el("div",{class:"grid"}),a=AYET[dayIdx(AYET.length)],h=HADIS[dayIdx(HADIS.length)];
+for(var i=1;i<=30;i++)(function(i){var on=S.cuz.indexOf(i)>-1;g.append(el("button",{class:on?"on":"","aria-pressed":on,"aria-label":i+". cüz",text:i,onclick:function(){S.cuz=on?S.cuz.filter(function(x){return x!==i}):S.cuz.concat(i);save();show()}}))})(i);
+return el("div",{},el("h1",{text:"Manevi takip"}),el("p",{class:"mute",text:"Okuduğun cüzlere dokun, işaretlensin."}),el("div",{class:"card"},el("div",{class:"big",text:n+"/30 cüz"}),el("div",{class:"mute",text:n===30?"Hatim tamam, Allah kabul etsin.":"Kalan: "+(30-n)+" cüz"})),el("div",{class:"card"},g),
+el("div",{class:"card verse"},el("strong",{text:"Günün ayeti"}),el("p",{text:"“"+a[0]+"” ("+a[1]+")"}),el("strong",{text:"Günün hadisi"}),el("p",{text:"“"+h[0]+"” ("+h[1]+")"})),
+el("a",{class:"card link",href:"https://www.diyanet.gov.tr",target:"_blank",rel:"noopener"},el("strong",{text:"Kur’an okumak için Diyanet"}),el("div",{class:"mute",text:"Cüzün metnini resmî kaynaktan oku."})))}
+function vSaglik(){var t=today(),w=S.water[t]||0,H=S.health[t]||[],box=el("div",{class:"card"});
+["30 dakika hareket ettim","Kahvaltı yaptım","Sebze ve meyve yedim","7 saat ve üzeri uyudum"].forEach(function(x,i){var c=el("input",{type:"checkbox",onchange:function(){S.health[t]=c.checked?H.concat(i):H.filter(function(y){return y!==i});save();show()}});c.checked=H.indexOf(i)>-1;box.append(el("label",{class:"task"},c,el("span",{class:"t",text:x})))});
+return el("div",{},el("h1",{text:"Sağlık"}),el("p",{class:"mute",text:"Küçük ve düzenli alışkanlıklar."}),
+el("div",{class:"card"},el("div",{class:"big",text:w+" bardak su"}),el("div",{class:"row",style:"margin-top:8px"},el("button",{class:"main",text:"Bir bardak ekle",onclick:function(){S.water[t]=w+1;save();show()}}),el("button",{text:"Geri al",onclick:function(){S.water[t]=Math.max(0,w-1);save();show()}}),el("span",{class:"mute",text:"Hedef: 8"}))),
+box,el("div",{class:"card"},el("strong",{text:"Günün önerisi"}),el("p",{text:TIPS[dayIdx(TIPS.length)]})))}
+function vHesap(){var ad=el("input",{type:"text",value:S.name,placeholder:"Adın"}),ev=el("select",{"aria-label":"Hatırlatma sıklığı"});
+[5,10,30].forEach(function(m){var o=el("option",{value:m,text:"Yapılmazsa "+m+" dakikada bir hatırlat"});if(m===S.every)o.selected=true;ev.append(o)});
+return el("div",{},el("h1",{text:"Hesap ve ayarlar"}),el("div",{class:"card"},el("div",{class:"row"},ad,el("button",{class:"main",text:"Kaydet",onclick:function(){S.name=ad.value.trim();save();toast("Kaydedildi")}}))),
+el("div",{class:"card"},el("div",{class:"row"},el("button",{class:"main",text:S.notif?"Bildirimler açık":"Bildirimleri aç",onclick:function(){S.notif=true;save();try{window.Notification&&Notification.requestPermission().then(show)}catch(e){}show()}}),ev),el("p",{class:"mute",style:"margin-top:10px",text:"Uygulama açıkken ekranda uyarı ve titreşim verir. Uygulama kapalıyken de hatırlatma için görevlerini telefonunun takvimine aktar: takvim, saati gelince ve yapılmazsa aralıkla bildirim verir."}),el("button",{text:"Görevleri takvime aktar",onclick:exportIcs})),
+(isAdmin()?el("a",{class:"card link",href:"#yonetim"},el("strong",{text:"Yönetici paneli"}),el("div",{class:"mute",text:"Kullanıcıları gör, duyuru yayınla."})):null),
+el("div",{class:"card"},el("p",{class:"mute",text:"Giriş yapılan hesap: "+(USER&&USER.email||"")+". Verilerin hesabında saklanır, her cihazda aynı veriler gelir."}),el("div",{class:"row"},el("button",{class:"main",text:"Çıkış yap",onclick:function(){CD_AUTH.logout()}}),el("button",{text:"Verileri kopyala",onclick:function(){try{navigator.clipboard.writeText(JSON.stringify(S));toast("Kopyalandı")}catch(e){toast("Kopyalanamadı")}}}),el("button",{class:"del",text:"Tüm verileri sil",onclick:function(){if(confirm("Tüm veriler silinsin mi?")){S=defaults();COACH=[];save();show()}}}))))}
+ev_every();function ev_every(){document.addEventListener("change",function(e){if(e.target.getAttribute&&e.target.getAttribute("aria-label")==="Hatırlatma sıklığı"){S.every=+e.target.value;save()}})}
+function vYonetim(){if(!isAdmin())return vBugun();
+var rows=[],mods={},notes={},q="",msg=el("p",{class:"mute",role:"status"}),stats=el("div",{class:"card"}),box=el("div",{}),citems=el("div",{});
+function say(t,bad){msg.textContent=t;msg.className=bad?"late":"mute"}
+function fail(e){say("İşlem olmadı ("+((e&&e.code)||"hata")+"). Firestore kurallarını kontrol et.",true)}
+function drawStats(){var w=Date.now()-6048e5,act=rows.filter(function(u){return (u.updated||0)>w}).length,bl=rows.filter(function(u){return mods[u.uid]}).length,tk=rows.reduce(function(s,u){return s+(u.tasks||0)},0),cz=rows.length?Math.round(rows.reduce(function(s,u){return s+(u.cuz||0)},0)/rows.length*10)/10:0;
+stats.replaceChildren(el("strong",{text:rows.length+" kayıtlı kullanıcı"}),el("div",{class:"mute",text:"Son 7 günde aktif: "+act+" · Engelli: "+bl}),el("div",{class:"mute",text:"Toplam görev: "+tk+" · Ortalama cüz: "+cz+"/30"}))}
+function drawList(){box.replaceChildren();var s=q.toLowerCase();rows.filter(function(u){return ((u.name||"")+" "+(u.email||"")).toLowerCase().indexOf(s)>-1}).forEach(function(u){var bl=!!mods[u.uid],me=u.email===ADMIN_EMAIL,c=el("div",{class:"card"},el("strong",{text:(u.name||u.email||u.uid)+(bl?" (engelli)":"")+(me?" (yönetici)":"")}),el("div",{class:"mute",text:u.email||""}),el("div",{class:"mute",text:(u.tasks||0)+" görev · "+(u.cuz||0)+"/30 cüz · son kayıt "+(u.updated?new Date(u.updated).toLocaleString("tr-TR"):"-")}));
+if(notes[u.uid])c.append(el("p",{class:"mute",text:"Not: "+notes[u.uid]}));
+if(!me)c.append(el("div",{class:"row",style:"margin-top:8px"},
+el("button",{text:bl?"Engeli kaldır":"Engelle",onclick:async function(){try{await CD_AUTH.setMod(u.uid,!bl);mods[u.uid]=!bl;drawList();drawStats()}catch(e){fail(e)}}}),
+el("button",{text:"Not",onclick:async function(){var t=prompt("Bu kullanıcı için not (sadece sen görürsün):",notes[u.uid]||"");if(t===null)return;try{await CD_AUTH.setNote(u.uid,t.trim());notes[u.uid]=t.trim();drawList()}catch(e){fail(e)}}}),
+el("button",{class:"del",text:"Verisini sıfırla",onclick:async function(){if(!confirm("Bu kullanıcının tüm görev ve ilerleme verisi silinsin mi?"))return;try{var d=defaults();d._t=Date.now();await CD_AUTH.resetUser(u.uid,{email:u.email||"",name:u.name||"",tasks:0,cuz:0},JSON.stringify(d));u.tasks=0;u.cuz=0;u.updated=Date.now();drawList();drawStats();say("Veri sıfırlandı.")}catch(e){fail(e)}}})));
+box.append(c)})}
+function csv(){var L=[["ad","eposta","gorev","cuz","son_kayit","engelli","not"]].concat(rows.map(function(u){return [u.name||"",u.email||"",u.tasks||0,u.cuz||0,u.updated?new Date(u.updated).toISOString():"",mods[u.uid]?"evet":"hayır",notes[u.uid]||""]}));
+var t="\ufeff"+L.map(function(r){return r.map(function(x){return '"'+String(x).replace(/"/g,'""')+'"'}).join(",")}).join("\n"),a=el("a",{href:URL.createObjectURL(new Blob([t],{type:"text/csv"})),download:"kullanicilar.csv"});document.body.append(a);a.click();a.remove()}
+Promise.all([CD_AUTH.listUsers(),CD_AUTH.listMods().catch(function(){return {}}),CD_AUTH.listNotes().catch(function(){return {}})]).then(function(r){rows=r[0].sort(function(a,b){return (b.updated||0)-(a.updated||0)});mods=r[1];notes=r[2];drawStats();drawList()}).catch(function(e){stats.replaceChildren(el("p",{class:"late",text:"Liste alınamadı ("+((e&&e.code)||"hata")+"). Firestore kurallarını kontrol et."}))});
+var search=el("input",{type:"text",placeholder:"Ara (ad veya e-posta)","aria-label":"Ara",oninput:function(e){q=e.target.value;drawList()}});
+var ta=el("input",{type:"text",value:ANN,placeholder:"Tüm kullanıcılara gösterilecek duyuru","aria-label":"Duyuru"});
+var kind=el("select",{"aria-label":"Tür"}),ct=el("input",{type:"text",placeholder:"Metin veya site adı","aria-label":"Metin"}),cs=el("input",{type:"text",placeholder:"Kaynak (kaynak türünde: https:// adres)","aria-label":"Kaynak"});
+[["ayet","Günün ayeti"],["hadis","Günün hadisi"],["link","Kaynak bağlantısı"],["tip","Sağlık önerisi"]].forEach(function(k){kind.append(el("option",{value:k[0],text:k[1]}))});
+function drawItems(){citems.replaceChildren();CONTENT.forEach(function(x,i){citems.append(el("div",{class:"task"},el("div",{class:"t"},el("span",{text:x.t}),el("div",{class:"mute",text:x.k+(x.s?" · "+x.s:"")})),el("button",{class:"del",text:"Sil",onclick:async function(){var n=CONTENT.filter(function(_,j){return j!==i});try{await CD_AUTH.setContent(n);applyContent(n);drawItems()}catch(e){fail(e)}}})))})}drawItems();
+var ak=el("input",{type:"password",placeholder:AI.key?"Anahtar kayıtlı (değiştirmek için yeni anahtarı yaz)":"Gemini API anahtarı","aria-label":"Anahtar",autocomplete:"off"}),am=el("input",{type:"text",value:AI.model||"gemini-2.5-flash","aria-label":"Model"});
+return el("div",{},el("h1",{text:"Yönetici paneli"}),el("p",{class:"mute",text:"Giriş yapan: "+USER.email}),msg,
+el("h2",{text:"Özet"}),stats,
+el("h2",{text:"Duyuru"}),el("div",{class:"card"},el("div",{class:"row"},ta),el("div",{class:"row",style:"margin-top:10px"},el("button",{class:"main",text:"Yayınla",onclick:async function(){try{await CD_AUTH.setAnn(ta.value.trim());ANN=ta.value.trim();say("Duyuru yayınlandı.")}catch(e){fail(e)}}}),el("button",{text:"Kaldır",onclick:async function(){try{await CD_AUTH.setAnn("");ANN="";ta.value="";say("Duyuru kaldırıldı.")}catch(e){fail(e)}}}))),
+el("h2",{text:"Kullanıcılar"}),el("div",{class:"row"},search,el("button",{text:"CSV indir",onclick:csv})),box,
+el("h2",{text:"İçerik ekle"}),el("p",{class:"mute",text:"Eklediğin ayet, hadis, kaynak ve öneriler tüm kullanıcılara gelir. Dinî metinlerin doğruluğunu eklemeden önce kontrol et."}),el("div",{class:"card"},el("div",{class:"row"},kind),el("div",{class:"row",style:"margin-top:10px"},ct),el("div",{class:"row",style:"margin-top:10px"},cs),
+el("button",{class:"main",style:"margin-top:10px",text:"Ekle",onclick:async function(){var t=ct.value.trim(),s=cs.value.trim();if(!t)return say("Metni yaz.",true);if(kind.value==="link"&&!/^https?:\/\//.test(s))return say("Kaynak türünde https:// ile başlayan adres yaz.",true);var n=CONTENT.concat({k:kind.value,t:t.slice(0,400),s:s.slice(0,200)});try{await CD_AUTH.setContent(n);applyContent(n);ct.value="";cs.value="";drawItems();say("Eklendi.")}catch(e){fail(e)}}})),citems,
+el("h2",{text:"Yapay zekâ (soru ve koç)"}),el("div",{class:"card"},el("p",{class:"mute",text:"Ücretsiz Google Gemini anahtarı. Anahtarı giriş yapan kullanıcılar tarayıcıdan görebilir; Google tarafında sadece bu site adresine kısıtla."}),el("div",{class:"row"},ak),el("div",{class:"row",style:"margin-top:10px"},am),
+el("button",{class:"main",style:"margin-top:10px",text:"Kaydet",onclick:async function(){var k=ak.value.trim()||AI.key||"";try{await CD_AUTH.setAI(k,am.value.trim());AI={key:k,model:am.value.trim()};ak.value="";say("Yapay zekâ ayarı kaydedildi.")}catch(e){fail(e)}}})),
+el("a",{href:"#hesap",text:"Hesaba dön"}))}
+var F={yonetim:vYonetim,bugun:vBugun,koc:vKoc,kaynak:vKaynak,soru:vSoru,manevi:vManevi,saglik:vSaglik,hesap:vHesap};
+function cur(){var h=location.hash.slice(1);return F[h]?h:"bugun"}
+function showApp(){var c=cur(),app=document.getElementById("app");app.replaceChildren(F[c]());
+var t=document.getElementById("tabs");t.replaceChildren();VIEWS.forEach(function(v){t.append(el("a",{href:"#"+v[0],class:v[0]===c?"on":"","aria-current":v[0]===c?"page":"false",text:v[1]}))})}
+
+var AE={"auth/invalid-email":"E-posta adresi geçersiz.","auth/missing-password":"Şifreyi yaz.","auth/invalid-credential":"E-posta veya şifre yanlış.","auth/wrong-password":"E-posta veya şifre yanlış.","auth/user-not-found":"E-posta veya şifre yanlış.","auth/email-already-in-use":"Bu e-posta ile zaten hesap var. Giriş yapmayı dene.","auth/weak-password":"Şifre en az 6 karakter olmalı.","auth/too-many-requests":"Çok fazla deneme yapıldı. Biraz bekleyip tekrar dene.","auth/network-request-failed":"İnternet bağlantısı yok.","auth/popup-closed-by-user":"Google girişi kapatıldı.","auth/cancelled-popup-request":"Google girişi kapatıldı.","auth/popup-blocked":"Tarayıcı açılır pencereyi engelledi. İzin verip tekrar dene.","auth/unauthorized-domain":"Bu site Firebase’de yetkili alan adı olarak eklenmemiş.","auth/operation-not-allowed":"Bu giriş yöntemi Firebase’de açık değil.",empty:"E-posta ve şifreyi yaz.",noemail:"Önce e-posta adresini yaz.",nolib:"Giriş servisine bağlanılamadı. İnterneti kontrol edip sayfayı yenile."};
+function authErr(e){var c=(e&&e.code)||"";return AE[c]||("Bir hata oldu ("+(c||"bilinmeyen")+").")}
+function applyContent(items){CONTENT=items||[];if(!BASE)BASE={a:AYET.slice(),h:HADIS.slice(),l:LINKS.slice(),t:TIPS.slice()};
+function pick(k){return CONTENT.filter(function(x){return x.k===k})}
+AYET=BASE.a.concat(pick("ayet").map(function(x){return [x.t,x.s||""]}));HADIS=BASE.h.concat(pick("hadis").map(function(x){return [x.t,x.s||""]}));
+LINKS=BASE.l.concat(pick("link").map(function(x){return [x.t,x.s,"Yönetici ekledi"]}));TIPS=BASE.t.concat(pick("tip").map(function(x){return x.t}))}
+async function gem(turns,system,json){var m=AI.model||"gemini-2.5-flash",body={contents:turns.map(function(x){return {role:x.role==="assistant"?"model":"user",parts:[{text:x.content}]}}),generationConfig:{temperature:0.8}};
+if(system)body.systemInstruction={parts:[{text:system}]};if(json)body.generationConfig.responseMimeType="application/json";
+var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(m)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":AI.key},body:JSON.stringify(body)}),j=await r.json();
+if(!r.ok)throw {code:(j.error&&j.error.status)||r.status,msg:j.error&&j.error.message};
+var c=j.candidates&&j.candidates[0],ps=c&&c.content&&c.content.parts;if(!ps)throw {code:"BOS_CEVAP"};return ps.map(function(x){return x.text||""}).join("")}
+function aiOff(){return "Yapay zekâ şu an kapalı. "+(isAdmin()?"Hesap sekmesindeki Yönetici paneli, Yapay zekâ bölümünden anahtarı ekle.":"Yönetici anahtarı ekleyince çalışır.")}
+function aiErr(e){var c=(e&&e.code)||"hata",h=c==="RESOURCE_EXHAUSTED"||c===429?" Ücretsiz kullanım sınırı doldu, biraz sonra tekrar dene.":"";return "Yapay zekâ hatası ("+c+")."+h+((e&&e.msg&&!h)?" "+String(e.msg).slice(0,140):"")}
+function icsText(s){return String(s).replace(/\\/g,"\\\\").replace(/;/g,"\\;").replace(/,/g,"\\,").replace(/\n/g," ")}
+function buildIcs(){var t=today(),n=new Date(),z=function(x){return ("0"+x).slice(-2)},st=n.getUTCFullYear()+z(n.getUTCMonth()+1)+z(n.getUTCDate())+"T"+z(n.getUTCHours())+z(n.getUTCMinutes())+z(n.getUTCSeconds())+"Z",
+L=["BEGIN:VCALENDAR","VERSION:2.0","PRODID:-//Calisma Defteri//TR","CALSCALE:GREGORIAN"],c=0;
+S.tasks.forEach(function(x){var d=x.repeat?t:x.date;if(!x.repeat&&d<t)return;var tm=(x.time||"12:00").split(":");c++;
+L.push("BEGIN:VEVENT","UID:"+x.id+"@calisma-defteri","DTSTAMP:"+st,"DTSTART:"+d.replace(/-/g,"")+"T"+tm[0]+tm[1]+"00","DURATION:PT10M","SUMMARY:"+icsText(x.title));
+if(x.repeat)L.push("RRULE:FREQ=DAILY");
+L.push("BEGIN:VALARM","ACTION:DISPLAY","DESCRIPTION:"+icsText(x.title),"TRIGGER:PT0S","REPEAT:3","DURATION:PT"+(S.every||10)+"M","END:VALARM","END:VEVENT")});
+L.push("END:VCALENDAR");return c?L.join("\r\n"):""}
+function exportIcs(){var t=buildIcs();if(!t)return toast("Aktarılacak görev yok. Önce Bugün sekmesinden görev ekle.");
+var a=el("a",{href:URL.createObjectURL(new Blob([t],{type:"text/calendar"})),download:"gorevler.ics"});document.body.append(a);a.click();a.remove();toast("Dosya indirildi. Açıp takvimine ekle.")}
+function isAdmin(){return !!USER&&USER.emailVerified&&USER.email===ADMIN_EMAIL}
+function needsVerify(u){return !!u&&!u.emailVerified&&u.providerData.some(function(p){return p.providerId==="password"})}
+function authView(){var mode="in",em=el("input",{type:"email",placeholder:"E-posta","aria-label":"E-posta",autocomplete:"email"}),pw=el("input",{type:"password",placeholder:"Şifre","aria-label":"Şifre",autocomplete:"current-password"}),msg=el("p",{class:"mute",role:"status"}),
+main=el("button",{class:"main",text:"Giriş yap"}),sw=el("button",{class:"del",text:"Hesabın yok mu? Kayıt ol"}),gb=el("button",{text:"Google ile devam et"}),rs=el("button",{class:"del",text:"Şifremi unuttum"}),h=el("h1",{text:"Giriş yap"});
+function say(t,bad){msg.textContent=t;msg.className=bad?"late":"mute"}
+async function run(fn){main.disabled=true;gb.disabled=true;say("");try{if(!window.CD_AUTH)throw{code:"nolib"};await fn()}catch(e){say(authErr(e),true)}main.disabled=false;gb.disabled=false}
+function setMode(m){mode=m;h.textContent=m==="in"?"Giriş yap":"Hesap oluştur";main.textContent=m==="in"?"Giriş yap":"Kayıt ol";sw.textContent=m==="in"?"Hesabın yok mu? Kayıt ol":"Hesabın var mı? Giriş yap";pw.autocomplete=m==="in"?"current-password":"new-password";pw.placeholder=m==="in"?"Şifre":"Şifre (en az 6 karakter)";say("")}
+main.addEventListener("click",function(){run(async function(){var e=em.value.trim();if(!e||!pw.value)throw{code:"empty"};if(mode==="in")await CD_AUTH.login(e,pw.value);else await CD_AUTH.signup(e,pw.value)})});
+pw.addEventListener("keydown",function(e){if(e.key==="Enter")main.click()});
+sw.addEventListener("click",function(){setMode(mode==="in"?"up":"in")});
+gb.addEventListener("click",function(){run(function(){return CD_AUTH.google()})});
+rs.addEventListener("click",function(){run(async function(){var e=em.value.trim();if(!e)throw{code:"noemail"};await CD_AUTH.reset(e);say("Şifre sıfırlama bağlantısı gönderildi. Gelmezse spam klasörüne bak.")})});
+return el("div",{class:"auth"},el("p",{class:"mute",text:"Çalışma Defteri"}),h,el("p",{class:"mute",text:"Görevlerin ve ilerlemen hesabında saklanır, her cihazdan açabilirsin."}),el("div",{class:"card"},em,pw,main,msg,el("div",{class:"row"},sw,rs)),el("div",{class:"card"},gb))}
+function verifyView(){var msg=el("p",{class:"mute",role:"status"});function say(t,bad){msg.textContent=t;msg.className=bad?"late":"mute"}
+return el("div",{class:"auth"},el("h1",{text:"E-postanı doğrula"}),el("div",{class:"card"},el("p",{text:USER.email+" adresine doğrulama bağlantısı gönderdik. Bağlantıya dokun, sonra aşağıdaki düğmeye bas."}),el("p",{class:"mute",text:"Gelmediyse spam klasörüne bak."}),
+el("div",{class:"row"},el("button",{class:"main",text:"Doğruladım, devam et",onclick:async function(){try{await CD_AUTH.reload();if(needsVerify(USER))say("Henüz doğrulanmamış görünüyor. Bağlantıya dokunduktan sonra tekrar dene.",true)}catch(e){say(authErr(e),true)}}}),
+el("button",{text:"Bağlantıyı tekrar gönder",onclick:async function(){try{await CD_AUTH.resend();say("Bağlantı tekrar gönderildi.")}catch(e){say(authErr(e),true)}}})),msg,el("button",{class:"del",text:"Çıkış yap",onclick:function(){CD_AUTH.logout()}})))}
+async function onAuth(u){USER=u;READY=false;
+if(!u){BLOCKED=false;AI={};try{localStorage.removeItem(KEY);localStorage.removeItem("cd-uid")}catch(e){}S=defaults();COACH=[];mem=null;show();return}
+if(needsVerify(u)){show();return}
+try{BLOCKED=await CD_AUTH.getMod(u.uid)}catch(e){BLOCKED=false}
+if(BLOCKED){show();return}
+var failed="";
+try{var r=await CD_AUTH.load(u.uid),cloud=null,loc=null,lu=null;if(r&&r.data){try{cloud=JSON.parse(r.data)}catch(e){}}
+try{lu=localStorage.getItem("cd-uid");var raw=localStorage.getItem(KEY);loc=raw?JSON.parse(raw):null}catch(e){}
+var useLocal=loc&&(lu===u.uid||lu===null)&&(!cloud||(loc._t||0)>(cloud._t||0));
+S=Object.assign(defaults(),useLocal?loc:(cloud||{}));READY=true}
+catch(e){failed=(e&&e.code)||"hata";S=Object.assign(defaults(),load()||{})}
+if(!S.name&&u.email===ADMIN_EMAIL&&u.emailVerified)S.name="Yunus-Emre";
+if(!S.name&&u.displayName)S.name=u.displayName.split(" ")[0];
+try{ANN=await CD_AUTH.getAnn()}catch(e){ANN=""}
+try{applyContent(await CD_AUTH.getContent())}catch(e){}
+try{AI=await CD_AUTH.getAI()}catch(e){AI={}}
+COACH=(S.coach||[]).slice();try{localStorage.setItem("cd-uid",u.uid)}catch(e){}
+if(READY)save();show();if(failed)toast("Bulut verisi okunamadı ("+failed+"). Veriler bu cihazda tutuluyor.")}
+function show(){var app=document.getElementById("app"),t=document.getElementById("tabs");
+if(USER===undefined){app.replaceChildren(el("p",{class:"mute",text:"Yükleniyor…"}));t.replaceChildren();return}
+if(USER===null){app.replaceChildren(authView());t.replaceChildren();return}
+if(needsVerify(USER)){app.replaceChildren(verifyView());t.replaceChildren();return}
+if(BLOCKED){app.replaceChildren(el("div",{class:"auth"},el("h1",{text:"Hesabın engellendi"}),el("div",{class:"card"},el("p",{text:"Bu hesap yönetici tarafından engellendi. Yanlışlık olduğunu düşünüyorsan yöneticiyle iletişime geç."}),el("button",{class:"main",text:"Çıkış yap",onclick:function(){CD_AUTH.logout()}}))));t.replaceChildren();return}
+showApp()}
+function libFail(m){if(USER!==undefined)return;var f=location.protocol==="file:";document.getElementById("app").replaceChildren(el("div",{},el("p",{class:"late",text:f?"Dosyayı bilgisayardan açmışsın. Giriş sadece sitenin github.io adresinden çalışır.":AE.nolib}),el("p",{class:"mute",text:"Teknik not: "+m}),el("button",{class:"main",text:"Yeniden dene",onclick:function(){location.reload()}})))}
+setTimeout(function(){libFail("zaman aşımı")},10000);
+window.addEventListener("hashchange",function(){show();window.scrollTo(0,0)});
+show();check();
+</script>
+<script type="module">
+(async()=>{try{
+const B="https://www.gstatic.com/firebasejs/10.14.1/";
+const [A,Au,Fs]=await Promise.all([import(B+"firebase-app.js"),import(B+"firebase-auth.js"),import(B+"firebase-firestore.js")]);
+const {initializeApp}=A,{getAuth,onAuthStateChanged,createUserWithEmailAndPassword,signInWithEmailAndPassword,signOut,sendPasswordResetEmail,sendEmailVerification,GoogleAuthProvider,signInWithPopup}=Au,{getFirestore,doc,getDoc,setDoc,collection,getDocs}=Fs;
+const firebaseConfig={
+  apiKey:"AIzaSyDUCByZeYDzzEI6jGq8sFENbw0rkLJJbJs",
+  authDomain:"calisma-defteri-e0fe6.firebaseapp.com",
+  projectId:"calisma-defteri-e0fe6",
+  storageBucket:"calisma-defteri-e0fe6.firebasestorage.app",
+  messagingSenderId:"269622433377",
+  appId:"1:269622433377:web:0c876ad234018185143c20"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+auth.languageCode="tr";
+window.CD_AUTH={
+  signup:async(e,p)=>{const c=await createUserWithEmailAndPassword(auth,e,p);try{await sendEmailVerification(c.user)}catch(x){}},
+  login:(e,p)=>signInWithEmailAndPassword(auth,e,p),
+  google:()=>signInWithPopup(auth,new GoogleAuthProvider()),
+  reset:e=>sendPasswordResetEmail(auth,e),
+  resend:()=>sendEmailVerification(auth.currentUser),
+  reload:async()=>{await auth.currentUser.reload();await window.onAuth(auth.currentUser)},
+  logout:()=>signOut(auth),
+  load:async uid=>{const s=await getDoc(doc(db,"users",uid));return s.exists()?s.data():null},
+  push:(uid,json,meta)=>setDoc(doc(db,"users",uid),{...meta,data:json,updated:Date.now()}),
+  listUsers:async()=>{const s=await getDocs(collection(db,"users"));return s.docs.map(d=>{const x=d.data();return {uid:d.id,email:x.email,name:x.name,tasks:x.tasks,cuz:x.cuz,updated:x.updated}})},
+  getMod:async uid=>{const s=await getDoc(doc(db,"moderation",uid));return s.exists()&&s.data().blocked===true},
+  listMods:async()=>{const s=await getDocs(collection(db,"moderation")),o={};s.docs.forEach(d=>o[d.id]=d.data().blocked===true);return o},
+  setMod:(uid,b)=>setDoc(doc(db,"moderation",uid),{blocked:b,updated:Date.now()}),
+  listNotes:async()=>{const s=await getDocs(collection(db,"notes")),o={};s.docs.forEach(d=>o[d.id]=d.data().text||"");return o},
+  setNote:(uid,t)=>setDoc(doc(db,"notes",uid),{text:t,updated:Date.now()}),
+  resetUser:(uid,meta,json)=>setDoc(doc(db,"users",uid),{...meta,data:json,updated:Date.now()}),
+  getContent:async()=>{const s=await getDoc(doc(db,"config","content"));return s.exists()?(s.data().items||[]):[]},
+  setContent:items=>setDoc(doc(db,"config","content"),{items,updated:Date.now()}),
+  getAI:async()=>{const s=await getDoc(doc(db,"config","ai"));return s.exists()?s.data():{}},
+  setAI:(key,model)=>setDoc(doc(db,"config","ai"),{key,model,updated:Date.now()}),
+  getAnn:async()=>{const s=await getDoc(doc(db,"config","announcement"));return s.exists()?(s.data().text||""):""},
+  setAnn:t=>setDoc(doc(db,"config","announcement"),{text:t,updated:Date.now()})
+};
+onAuthStateChanged(auth,u=>window.onAuth(u),e=>window.libFail&&window.libFail(String(e&&e.code||e)));
+}catch(e){window.libFail&&window.libFail(String(e&&e.message||e))}})();
+</script>
+</body>
+</html>
